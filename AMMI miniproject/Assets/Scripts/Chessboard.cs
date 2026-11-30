@@ -3,9 +3,7 @@ using UnityEngine;
 public class Chessboard : MonoBehaviour
 {
     public static Chessboard chessboard;
-    Chesspiece[,] board = new Chesspiece[8, 8];
-    public GameObject whiteQueenPrefab;
-    public GameObject blackQueenPrefab;
+    Chesspiece[,] board = new Chesspiece[8,8];
     bool playersTurn = true;
     bool canCheat;
     private void Awake()
@@ -27,11 +25,11 @@ public class Chessboard : MonoBehaviour
         switch (piece.pieceType)
         {
             case "pawn":
-                if (piece.pieceColor == "White" && column - destinationSpace.space.Item1 <= 0)
+                if (piece.pieceColor == "White" && row - destinationSpace.space.Item2 <= 0)
                 {
                     return false;
                 }
-                else if (piece.pieceColor == "Black" && column - destinationSpace.space.Item1 >= 0)
+                else if (piece.pieceColor == "Black" && row - destinationSpace.space.Item2 >= 0)
                 {
                     return false;
                 }
@@ -46,7 +44,8 @@ public class Chessboard : MonoBehaviour
                         return false;
                     }
                 }
-                else if ((Mathf.Abs(column - destinationSpace.space.Item1) == 1 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) || (Mathf.Abs(column - destinationSpace.space.Item1) == 2 && Mathf.Abs(row - destinationSpace.space.Item2) == 0 && piece.firstMove))
+                else if ((Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 1) 
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 2 && piece.firstMove))
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, false);
                 }
@@ -55,7 +54,8 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "bishop":
-                if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
+                if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) 
+                    && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
                 }
@@ -64,23 +64,55 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "knight":
-                return true;
-                break;
+                if (Mathf.Abs(column - destinationSpace.space.Item1) + Mathf.Abs(row - destinationSpace.space.Item2) == 3 
+                    && (Mathf.Abs(column - destinationSpace.space.Item1) == 1 || Mathf.Abs(row - destinationSpace.space.Item2) == 1))
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             case "rook":
-                return true;
-                break;
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) 
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0))
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             case "queen":
-                return true;
-                break;
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2)
+                    && Mathf.Abs(column - destinationSpace.space.Item1) != 0) // Bishop logic
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0)
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0) // Rook logic
+                    )
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             case "king":
-                return true;
-                break;
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) == 1 && (Mathf.Abs(row - destinationSpace.space.Item2) < 2))
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) < 2 && (Mathf.Abs(row - destinationSpace.space.Item2) == 1)))
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             default:
-                return true;
+                Debug.Log("Forgot to give the piece a name");
+                return false;
         }
     }
 
-    public bool CheckOccupation((int, int) space, string color, bool canKill)
+    public bool CheckOccupation((int, int) space, string color, bool canKill) 
     {
         if (board[space.Item1, space.Item2] != null)
         {
@@ -106,7 +138,7 @@ public class Chessboard : MonoBehaviour
             return true;
         }
     }
-    public bool AllowPawnDiagonal((int, int) space, string color)
+    public bool AllowPawnDiagonal((int,int) space, string color)
     {
         if (board[space.Item1, space.Item2] != null)
         {
@@ -129,23 +161,6 @@ public class Chessboard : MonoBehaviour
     {
         board[piece.space.Item1, piece.space.Item2] = null;
         Destroy(piece.gameObject);
-    }
-
-    void Promotion(Chesspiece piece)
-    {
-        if (piece.pieceColor == "White" && piece.space.Item2 == 0)
-        {
-            piece.gameObject.SetActive(false);
-
-            GameObject promotedPawn = Instantiate(whiteQueenPrefab, piece.transform.position, piece.transform.rotation);
-            promotedPawn.GetComponent<Chesspiece>().space = piece.space;
-
-            Destroy(piece.gameObject);
-        }
-        else if (piece.pieceColor == "Black" && piece.space.Item2 == 7)
-        {
-
-        }
     }
 }
 // HI
