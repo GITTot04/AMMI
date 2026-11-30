@@ -20,21 +20,47 @@ public class Chessboard : MonoBehaviour
 
     public bool CheckLegality(Chesspiece piece, BoardSpace destinationSpace)
     {
+        int column = piece.space.Item1;
+        int row = piece.space.Item2;
         switch (piece.pieceType)
         {
             case "pawn":
-                if (CheckOccupation(destinationSpace.space, piece.pieceColor))
+                if (piece.pieceColor == "White" && column - destinationSpace.space.Item1 <= 0)
                 {
-                    return true;
+                    return false;
+                }
+                else if (piece.pieceColor == "Black" && column - destinationSpace.space.Item1 >= 0)
+                {
+                    return false;
+                }
+                if (Mathf.Abs(column - destinationSpace.space.Item1) == 1 && Mathf.Abs(row - destinationSpace.space.Item2) == 1)
+                {
+                    if (AllowPawnDiagonal(destinationSpace.space, piece.pieceColor))
+                    {
+                        return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+                else if ((Mathf.Abs(column - destinationSpace.space.Item1) == 1 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) || (Mathf.Abs(column - destinationSpace.space.Item1) == 2 && Mathf.Abs(row - destinationSpace.space.Item2) == 0 && piece.firstMove))
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, false);
                 }
                 else
                 {
                     return false;
                 }
-                break;
             case "bishop":
-                return true;
-                break;
+                if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             case "knight":
                 return true;
                 break;
@@ -52,7 +78,7 @@ public class Chessboard : MonoBehaviour
         }
     }
 
-    public bool CheckOccupation((int, int) space, string color) 
+    public bool CheckOccupation((int, int) space, string color, bool canKill) 
     {
         if (board[space.Item1, space.Item2] != null)
         {
@@ -62,8 +88,15 @@ public class Chessboard : MonoBehaviour
             }
             else
             {
-                KillPiece(board[space.Item1, space.Item2]);
-                return true;
+                if (canKill) // Special check for pawns since they can not kill by moving directly forward
+                {
+                    KillPiece(board[space.Item1, space.Item2]);
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
         }
         else
