@@ -44,7 +44,8 @@ public class Chessboard : MonoBehaviour
                         return false;
                     }
                 }
-                else if ((Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 1) || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 2 && piece.firstMove))
+                else if ((Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 1) 
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 2 && piece.firstMove))
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, false);
                 }
@@ -53,7 +54,8 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "bishop":
-                if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
+                if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) 
+                    && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
                 }
@@ -62,7 +64,8 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "knight":
-                if (Mathf.Abs(column - destinationSpace.space.Item1) + Mathf.Abs(row - destinationSpace.space.Item2) == 3 && (Mathf.Abs(column - destinationSpace.space.Item1) == 1 || Mathf.Abs(row - destinationSpace.space.Item2) == 1))
+                if (Mathf.Abs(column - destinationSpace.space.Item1) + Mathf.Abs(row - destinationSpace.space.Item2) == 3 
+                    && (Mathf.Abs(column - destinationSpace.space.Item1) == 1 || Mathf.Abs(row - destinationSpace.space.Item2) == 1))
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
                 }
@@ -71,7 +74,8 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "rook":
-                if ((Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0))
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) 
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0))
                 {
                     return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
                 }
@@ -80,11 +84,28 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "queen":
-                return true;
-                break;
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2)
+                    && Mathf.Abs(column - destinationSpace.space.Item1) != 0) // Bishop logic
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0)
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0) // Rook logic
+                    )
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             case "king":
-                return true;
-                break;
+                if ((Mathf.Abs(column - destinationSpace.space.Item1) == 1 && (Mathf.Abs(row - destinationSpace.space.Item2) < 2))
+                    || (Mathf.Abs(column - destinationSpace.space.Item1) < 2 && (Mathf.Abs(row - destinationSpace.space.Item2) == 1)))
+                {
+                    return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                }
+                else
+                {
+                    return false;
+                }
             default:
                 Debug.Log("Forgot to give the piece a name");
                 return false;
