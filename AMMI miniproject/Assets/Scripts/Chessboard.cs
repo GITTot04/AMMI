@@ -70,7 +70,24 @@ public class Chessboard : MonoBehaviour
         {
             return true;
         }
-
+    }
+    public bool AllowPawnDiagonal((int,int) space, string color)
+    {
+        if (board[space.Item1, space.Item2] != null)
+        {
+            if (color != board[space.Item1, space.Item2].pieceColor)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        else
+        {
+            return false;
+        }
     }
 
     public void KillPiece(Chesspiece piece)

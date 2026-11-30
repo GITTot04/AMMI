@@ -5,6 +5,7 @@ public class Chesspiece : MonoBehaviour
     public string pieceType;
     public string pieceColor;
     public (int, int) space;
+    bool firstMove = true;
     public  void MovePiece()
     {
         /*
