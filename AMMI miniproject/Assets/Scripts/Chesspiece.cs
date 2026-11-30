@@ -6,7 +6,7 @@ public class Chesspiece : MonoBehaviour
     public string pieceColor;
     public (int, int) space;
     public bool firstMove = true;
-    public  void MovePiece()
+    public void MovePiece()
     {
         /*
         if ( Chessboard.chessboard.CheckLegality(this, INSERT DESTINATION SPACE HERE) )

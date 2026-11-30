@@ -163,4 +163,3 @@ public class Chessboard : MonoBehaviour
         Destroy(piece.gameObject);
     }
 }
-// HI
