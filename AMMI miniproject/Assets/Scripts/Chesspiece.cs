@@ -11,9 +11,11 @@ public class Chesspiece : MonoBehaviour
     public Quaternion standardRotation;
     public LayerMask boardMask;
     public float offsetY;
+    Enemy enemy;
 
     private void Start()
     {
+        enemy = GameObject.Find("Enemy").GetComponent<Enemy>();
         currentPosition = transform.position;
         standardRotation = transform.rotation;
         StartCoroutine(CheckBelow());
@@ -22,7 +24,7 @@ public class Chesspiece : MonoBehaviour
 
     public void MovePiece(BoardSpace boardSpace)
     {
-        if (Chessboard.chessboard.CheckLegality(this, boardSpace))
+        if (Chessboard.chessboard.CheckLegality(this, boardSpace.space))
         {
             Debug.Log("MOVED");
             Chessboard.chessboard.board[space.Item1, space.Item2] = null;
@@ -32,6 +34,7 @@ public class Chesspiece : MonoBehaviour
             transform.position = boardSpace.transform.position + new Vector3(0, offsetY, 0);
             currentPosition = transform.position;
             firstMove = false;
+            enemy.MoveRandomPiece();
         }
         else
         {

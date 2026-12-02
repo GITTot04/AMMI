@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 2087946355516156870}
   - component: {fileID: 2732735857256693985}
   - component: {fileID: 5145682072535327524}
+  - component: {fileID: 6398217607448544524}
   m_Layer: 0
   m_Name: White King
   m_TagString: Untagged
@@ -278,9 +279,11 @@ MonoBehaviour:
   pieceColor: White
   firstMove: 1
   currentPosition: {x: 0, y: 0, z: 0}
+  standardRotation: {x: 0, y: 0, z: 0, w: 0}
   boardMask:
     serializedVersion: 2
     m_Bits: 64
+  offsetY: 0
 --- !u!65 &5145682072535327524
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -302,3 +305,15 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.3331149, y: 3.4780853, z: 1.3128618}
   m_Center: {x: -0.00000020861626, y: 1.5668114, z: -0.020409226}
+--- !u!114 &6398217607448544524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408383696997151734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8acc852ed58d2a648a824ac2bb2799a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::King
