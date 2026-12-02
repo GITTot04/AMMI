@@ -25,12 +25,6 @@ public class Overseer : MonoBehaviour
         timeScaler = 1f;
     }
 
-    void Start()
-    {
-        
-    }
-
-
     void Update()
     {
         canCheat = Chessboard.chessboard.canCheat;
