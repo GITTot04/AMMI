@@ -277,6 +277,10 @@ MonoBehaviour:
   pieceType: Rook
   pieceColor: White
   firstMove: 1
+  currentPosition: {x: 0, y: 0, z: 0}
+  boardMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!65 &2959583524788123213
 BoxCollider:
   m_ObjectHideFlags: 0
