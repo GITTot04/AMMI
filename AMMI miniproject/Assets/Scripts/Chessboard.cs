@@ -5,7 +5,7 @@ public class Chessboard : MonoBehaviour
     public static Chessboard chessboard;
     public Chesspiece[,] board = new Chesspiece[8,8];
     bool playersTurn = true;
-    bool canCheat;
+    public bool canCheat;
     private void Awake()
     {
         if (chessboard == null)
