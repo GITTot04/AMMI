@@ -7,7 +7,7 @@ public class Chessboard : MonoBehaviour
     public Chesspiece[,] board = new Chesspiece[8,8];
     public List<GameObject> blackPieces;
     bool playersTurn = true;
-    bool canCheat;
+    public bool canCheat;
     private void Awake()
     {
         if (chessboard == null)
