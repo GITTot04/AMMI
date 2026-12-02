@@ -45,8 +45,9 @@ public class Chessboard : MonoBehaviour
                         return false;
                     }
                 }
-                else if ((Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) == 1) 
-                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) == 2 && piece.firstMove))
+                else if ((Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) == 1)
+                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) == 2 && piece.firstMove)
+                    && CheckBlocked(piece.space, destinationSpace))
                 {
                     return CheckOccupation(destinationSpace, piece.pieceColor, false);
                 }
@@ -56,7 +57,8 @@ public class Chessboard : MonoBehaviour
                 }
             case "Bishop":
                 if (Mathf.Abs(column - destinationSpace.Item1) == Mathf.Abs(row - destinationSpace.Item2) 
-                    && Mathf.Abs(column - destinationSpace.Item1) != 0)
+                    && Mathf.Abs(column - destinationSpace.Item1) != 0
+                    && CheckBlocked(piece.space, destinationSpace))
                 {
                     return CheckOccupation(destinationSpace, piece.pieceColor, true);
                 }
@@ -76,7 +78,8 @@ public class Chessboard : MonoBehaviour
                 }
             case "Rook":
                 if ((Mathf.Abs(column - destinationSpace.Item1) > 0 && Mathf.Abs(row - destinationSpace.Item2) == 0) 
-                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) > 0))
+                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) > 0)
+                    && CheckBlocked(piece.space, destinationSpace))
                 {
                     return CheckOccupation(destinationSpace, piece.pieceColor, true);
                 }
@@ -89,7 +92,7 @@ public class Chessboard : MonoBehaviour
                     && Mathf.Abs(column - destinationSpace.Item1) != 0) // Bishop logic
                     || (Mathf.Abs(column - destinationSpace.Item1) > 0 && Mathf.Abs(row - destinationSpace.Item2) == 0)
                     || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) > 0) // Rook logic
-                    )
+                    && CheckBlocked(piece.space, destinationSpace))
                 {
                     return CheckOccupation(destinationSpace, piece.pieceColor, true);
                 }
@@ -166,5 +169,65 @@ public class Chessboard : MonoBehaviour
             blackPieces.Remove(piece.gameObject);
         }
         Destroy(piece.gameObject);
+    }
+
+    bool CheckBlocked((int, int) piecePosition, (int,int) destination)
+    {
+        int columnMovement = piecePosition.Item1 - destination.Item1;
+        int rowMovement = piecePosition.Item2 - destination.Item2;
+        // No need to check the destination space since it will be checked by CheckOccupation()
+        switch (columnMovement)
+        {
+            case < 0:
+                columnMovement++;
+                break;
+            case 0:
+                break;
+            case > 0:
+                columnMovement--;
+                break;
+        }
+        switch (rowMovement)
+        {
+            case < 0:
+                rowMovement++;
+                break;
+            case 0:
+                break;
+            case > 0:
+                rowMovement--;
+                break;
+        }
+        while (columnMovement != 0 || rowMovement != 0)
+        {
+            if (board[destination.Item1 + columnMovement, destination.Item2 + rowMovement] != null)
+            {
+                Debug.Log("Blocked");
+                return false;
+            }
+            switch (columnMovement)
+            {
+                case < 0:
+                    columnMovement++;
+                    break;
+                case 0:
+                    break;
+                case > 0: 
+                    columnMovement--;
+                    break;
+            }
+            switch (rowMovement)
+            {
+                case < 0:
+                    rowMovement++;
+                    break;
+                case 0:
+                    break;
+                case > 0:
+                    rowMovement--;
+                    break;
+            }
+        }
+        return true;
     }
 }
