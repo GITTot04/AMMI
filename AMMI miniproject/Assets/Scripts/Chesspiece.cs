@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class Chesspiece : MonoBehaviour
 {
@@ -7,18 +8,48 @@ public class Chesspiece : MonoBehaviour
     public (int, int) space;
     public bool firstMove = true;
     public Vector3 currentPosition;
+    public Quaternion standardRotation;
+    public LayerMask boardMask;
+    public float offsetY;
 
     private void Start()
     {
         currentPosition = transform.position;
+        standardRotation = transform.rotation;
+        StartCoroutine(CheckBelow());
+        offsetY = transform.lossyScale.y * 0.5f;
     }
+
     public void MovePiece(BoardSpace boardSpace)
     {
         if (Chessboard.chessboard.CheckLegality(this, boardSpace))
         {
             Debug.Log("MOVED");
-            // Move the piece
+            Chessboard.chessboard.board[space.Item1, space.Item2] = null;
+            space = boardSpace.space;
+            Chessboard.chessboard.board[space.Item1, space.Item2] = this;
+            transform.rotation = standardRotation;
+            transform.position = boardSpace.transform.position +  new Vector3(0, offsetY, 0);
+            currentPosition = transform.position;
             firstMove = false;
+        }
+        else
+        {
+            Debug.Log("Illegal Move!!");
+            // Check if you are allowed to cheat
+        }
+    }
+
+    IEnumerator CheckBelow()
+    {
+        yield return new WaitForSeconds(Time.fixedDeltaTime);
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, -transform.up, out hit, Mathf.Infinity, boardMask))
+        {
+            Debug.Log($"hit {hit.transform.name}");
+            space = hit.transform.GetComponent<BoardSpace>().space;
+            Debug.Log($"Setting {name} to space {space}");
+            Chessboard.chessboard.board[space.Item1, space.Item2] = this;
         }
     }
 }

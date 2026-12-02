@@ -3,7 +3,7 @@ using UnityEngine;
 public class Chessboard : MonoBehaviour
 {
     public static Chessboard chessboard;
-    Chesspiece[,] board = new Chesspiece[8,8];
+    public Chesspiece[,] board = new Chesspiece[8,8];
     bool playersTurn = true;
     bool canCheat;
     private void Awake()
@@ -24,7 +24,7 @@ public class Chessboard : MonoBehaviour
         int row = piece.space.Item2;
         switch (piece.pieceType)
         {
-            case "pawn":
+            case "Pawn":
                 if (piece.pieceColor == "White" && row - destinationSpace.space.Item2 <= 0)
                 {
                     return false;
@@ -53,7 +53,7 @@ public class Chessboard : MonoBehaviour
                 {
                     return false;
                 }
-            case "bishop":
+            case "Bishop":
                 if (Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2) 
                     && Mathf.Abs(column - destinationSpace.space.Item1) != 0)
                 {
@@ -63,7 +63,7 @@ public class Chessboard : MonoBehaviour
                 {
                     return false;
                 }
-            case "knight":
+            case "Knight":
                 if (Mathf.Abs(column - destinationSpace.space.Item1) + Mathf.Abs(row - destinationSpace.space.Item2) == 3 
                     && (Mathf.Abs(column - destinationSpace.space.Item1) == 1 || Mathf.Abs(row - destinationSpace.space.Item2) == 1))
                 {
@@ -73,7 +73,7 @@ public class Chessboard : MonoBehaviour
                 {
                     return false;
                 }
-            case "rook":
+            case "Rook":
                 if ((Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0) 
                     || (Mathf.Abs(column - destinationSpace.space.Item1) == 0 && Mathf.Abs(row - destinationSpace.space.Item2) > 0))
                 {
@@ -83,7 +83,7 @@ public class Chessboard : MonoBehaviour
                 {
                     return false;
                 }
-            case "queen":
+            case "Queen":
                 if ((Mathf.Abs(column - destinationSpace.space.Item1) == Mathf.Abs(row - destinationSpace.space.Item2)
                     && Mathf.Abs(column - destinationSpace.space.Item1) != 0) // Bishop logic
                     || (Mathf.Abs(column - destinationSpace.space.Item1) > 0 && Mathf.Abs(row - destinationSpace.space.Item2) == 0)
@@ -96,7 +96,7 @@ public class Chessboard : MonoBehaviour
                 {
                     return false;
                 }
-            case "king":
+            case "King":
                 if ((Mathf.Abs(column - destinationSpace.space.Item1) == 1 && (Mathf.Abs(row - destinationSpace.space.Item2) < 2))
                     || (Mathf.Abs(column - destinationSpace.space.Item1) < 2 && (Mathf.Abs(row - destinationSpace.space.Item2) == 1)))
                 {
