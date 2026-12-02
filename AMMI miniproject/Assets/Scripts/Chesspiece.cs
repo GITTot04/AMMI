@@ -29,13 +29,15 @@ public class Chesspiece : MonoBehaviour
             space = boardSpace.space;
             Chessboard.chessboard.board[space.Item1, space.Item2] = this;
             transform.rotation = standardRotation;
-            transform.position = boardSpace.transform.position +  new Vector3(0, offsetY, 0);
+            transform.position = boardSpace.transform.position + new Vector3(0, offsetY, 0);
             currentPosition = transform.position;
             firstMove = false;
         }
         else
         {
             Debug.Log("Illegal Move!!");
+            transform.rotation = standardRotation;
+            transform.position = currentPosition;
             // Check if you are allowed to cheat
         }
     }
@@ -44,7 +46,7 @@ public class Chesspiece : MonoBehaviour
     {
         yield return new WaitForSeconds(Time.fixedDeltaTime);
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, -transform.up, out hit, Mathf.Infinity, boardMask))
+        if (Physics.Raycast(transform.position + new Vector3(0, 1, 0), -transform.up, out hit, Mathf.Infinity, boardMask))
         {
             Debug.Log($"hit {hit.transform.name}");
             space = hit.transform.GetComponent<BoardSpace>().space;

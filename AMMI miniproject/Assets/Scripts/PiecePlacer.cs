@@ -17,15 +17,16 @@ public class PiecePlacer : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position, transform.forward, out hit, Mathf.Infinity, boardMask))
         {
+            BoardSpace hitSpace = hit.transform.GetComponent<BoardSpace>();
             Debug.Log($"Trying to place on {hit.transform.gameObject.name}");
-            heldPiece.MovePiece(hit.transform.GetComponent<BoardSpace>());
+            heldPiece.MovePiece(hitSpace);
             // Lose your turn here or if the move is allowed
         }
         else
         {
             Debug.Log($"Returning to {heldPiece.currentPosition}");
             heldPiece.transform.position = heldPiece.currentPosition;
-            // Maybe rotation too
+            heldPiece.transform.rotation = heldPiece.standardRotation;
         }
     }
 }

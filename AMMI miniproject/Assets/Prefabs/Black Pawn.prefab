@@ -135,6 +135,12 @@ MonoBehaviour:
   pieceType: Pawn
   pieceColor: Black
   firstMove: 1
+  currentPosition: {x: 0, y: 0, z: 0}
+  standardRotation: {x: 0, y: 0, z: 0, w: 0}
+  boardMask:
+    serializedVersion: 2
+    m_Bits: 64
+  offsetY: 0
 --- !u!65 &4214560699996464008
 BoxCollider:
   m_ObjectHideFlags: 0
