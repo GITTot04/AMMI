@@ -2629,6 +2629,59 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2856558724309782587, guid: b4850b5b50fece744a546507d34a5674, type: 3}
   m_PrefabInstance: {fileID: 547826476}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &579666394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 579666396}
+  - component: {fileID: 579666395}
+  m_Layer: 0
+  m_Name: Overseer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &579666395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579666394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9da25ece28194b44aaafdcd67c60da6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overseer
+  micReader: {fileID: 851083087}
+  Timer: 0
+  timeLimit: 20
+  timeVariance: 5
+  timeCheck: 0
+  timeScaler: 0.5
+  canCheat: 0
+  canCheck: 1
+  isInterrupted: 0
+--- !u!4 &579666396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579666394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.3366, y: 0.77579, z: 0.64316}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &588091303
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4057,6 +4110,7 @@ GameObject:
   - component: {fileID: 851083085}
   - component: {fileID: 851083084}
   - component: {fileID: 851083086}
+  - component: {fileID: 851083087}
   m_Layer: 0
   m_Name: ChessBoard
   m_TagString: Untagged
@@ -4184,6 +4238,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chessboard
   canCheat: 0
+--- !u!114 &851083087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851083083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0db599815e340144b72347ea6a150d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MicReader
+  sampleWindow: 256
+  loudness: 0
+  _micDevice: 
+  _micClip: {fileID: 0}
+  _samples: []
+  loudnessGain: 100
+  willInterupt: 0
+  willOpenDrawer: 0
+  interruptionThreshold: 7
+  drawerThreshhold: 2.5
 --- !u!1001 &904254766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10346,3 +10422,4 @@ SceneRoots:
   - {fileID: 1984473380}
   - {fileID: 1450545666}
   - {fileID: 956822792}
+  - {fileID: 579666396}
