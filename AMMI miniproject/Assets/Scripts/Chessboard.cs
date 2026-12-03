@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public class Chessboard : MonoBehaviour
 {
     public static Chessboard chessboard;
+    public GameObject whiteQueenPrefab;
+    public GameObject blackQueenPrefab;
     public Chesspiece[,] board = new Chesspiece[8,8];
     public List<GameObject> blackPieces;
     bool playersTurn = true;
@@ -39,6 +41,8 @@ public class Chessboard : MonoBehaviour
                     if (AllowPawnDiagonal(destinationSpace, piece.pieceColor))
                     {
                         return CheckOccupation(destinationSpace, piece.pieceColor, true);
+                        Promotion(piece);
+                        return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
                     }
                     else
                     {
@@ -229,5 +233,27 @@ public class Chessboard : MonoBehaviour
             }
         }
         return true;
+    }
+}
+    void Promotion(Chesspiece piece)
+    {
+        if (piece.pieceColor == "White" && piece.space.Item2 == 0)
+        {
+            piece.gameObject.SetActive(false);
+
+            GameObject promotedPawn = Instantiate(whiteQueenPrefab, piece.transform.position, piece.transform.rotation);
+            promotedPawn.GetComponent<Chesspiece>().space = piece.space;
+
+            Destroy(piece.gameObject);
+        }
+        else if (piece.pieceColor == "Black" && piece.space.Item2 == 7)
+        {
+            piece.gameObject.SetActive(false);
+
+            GameObject promotedPawn = Instantiate(blackQueenPrefab, piece.transform.position, piece.transform.rotation);
+            promotedPawn.GetComponent<Chesspiece>().space = piece.space;
+
+            Destroy(piece.gameObject);
+        }
     }
 }
