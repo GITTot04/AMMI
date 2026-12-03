@@ -15,8 +15,8 @@ public class MicReader : MonoBehaviour
     [Header("Interruption Logic")]
     public bool willInterupt = false; 
     public bool willOpenDrawer = false;
-    public float interruptionThreshold;
-    public float drawerThreshhold;
+    private float drawerThreshhold = 2.5f;
+    private float interruptionThreshold = 7f;
 
     void Start()
     {
