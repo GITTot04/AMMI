@@ -40,9 +40,8 @@ public class Chessboard : MonoBehaviour
                 {
                     if (AllowPawnDiagonal(destinationSpace, piece.pieceColor))
                     {
-                        return CheckOccupation(destinationSpace, piece.pieceColor, true);
                         Promotion(piece);
-                        return CheckOccupation(destinationSpace.space, piece.pieceColor, true);
+                        return CheckOccupation(destinationSpace, piece.pieceColor, true);
                     }
                     else
                     {
@@ -234,7 +233,7 @@ public class Chessboard : MonoBehaviour
         }
         return true;
     }
-}
+
     void Promotion(Chesspiece piece)
     {
         if (piece.pieceColor == "White" && piece.space.Item2 == 0)
