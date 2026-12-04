@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Overseer : MonoBehaviour
 {
+    public MicReader micReader;
+
     [Header("Floats")]
     [Range(0f, 25f)]
     public float Timer;
@@ -15,9 +17,9 @@ public class Overseer : MonoBehaviour
 
 
     [Header("Bool")]
-    [SerializeField] private bool canCheat;
+    [SerializeField] private bool canCheat = false;
     [SerializeField] private bool canCheck = true;
-
+    public bool isInterrupted = false;
 
     private void Awake()
     {
@@ -27,9 +29,11 @@ public class Overseer : MonoBehaviour
 
     void Update()
     {
-        canCheat = Chessboard.chessboard.canCheat;
+        
+        //canCheat = Chessboard.chessboard.canCheat;
         Time.timeScale = timeScaler;
         OverseerTime();
+        HasBeenInterrupted();
     }
 
     void TimeCheck()
@@ -52,7 +56,8 @@ public class Overseer : MonoBehaviour
     void ResetTimer()
     {
         Timer = timeLimit + Random.Range(-timeVariance, timeVariance);
-        Chessboard.chessboard.canCheat = !Chessboard.chessboard.canCheat;
+        canCheat = !canCheat;
+        //Chessboard.chessboard.canCheat = !Chessboard.chessboard.canCheat;
         
         
     }
@@ -67,6 +72,24 @@ public class Overseer : MonoBehaviour
         {
             ResetTimer();
             TimeCheck();
+        }
+    }
+
+    void HasBeenInterrupted()
+    {
+        if (canCheat == true)
+        {
+            if (micReader.willInterupt == true)
+            {
+                isInterrupted = true;
+                canCheat = false;
+                ResetTimer();
+                Debug.Log("You have been interrupted");
+            }
+            else
+            {
+                isInterrupted = false;
+            }
         }
     }
 
