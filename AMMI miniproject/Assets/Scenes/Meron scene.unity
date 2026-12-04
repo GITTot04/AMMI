@@ -1332,7 +1332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.BoneRenderer
   boneShape: 1
-  drawBones: 1
+  drawBones: 0
   drawTripods: 0
   boneSize: 1
   tripodSize: 1
@@ -1397,6 +1397,22 @@ MonoBehaviour:
   - {fileID: 1985014262}
   - {fileID: 2052420538}
   - {fileID: 1891488675}
+--- !u!114 &370388497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370388493}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff0960ef4ea6e04eac66b4a7fd2189d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.RigBuilder
+  m_RigLayers:
+  - m_Rig: {fileID: 0}
+    m_Active: 1
+  m_Effectors: []
 --- !u!1 &419701844
 GameObject:
   m_ObjectHideFlags: 0
@@ -2112,11 +2128,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4031813274672765796, guid: 65adc73b51e49f141a30e636293fe109, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.602
+      value: -3.305
       objectReference: {fileID: 0}
     - target: {fileID: 4031813274672765796, guid: 65adc73b51e49f141a30e636293fe109, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.2774
+      value: 1.2384
       objectReference: {fileID: 0}
     - target: {fileID: 4031813274672765796, guid: 65adc73b51e49f141a30e636293fe109, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4619,11 +4635,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4095271255090710227, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.217
+      value: -2.92
       objectReference: {fileID: 0}
     - target: {fileID: 4095271255090710227, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.21
+      value: 0.171
       objectReference: {fileID: 0}
     - target: {fileID: 4095271255090710227, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4667,6 +4683,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3719554579474193513, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
       insertIndex: -1
       addedObject: {fileID: 370388495}
+    - targetCorrespondingSourceObject: {fileID: 3719554579474193513, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 370388497}
   m_SourcePrefab: {fileID: 100100000, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
 --- !u!1001 &1931098807
 PrefabInstance:
