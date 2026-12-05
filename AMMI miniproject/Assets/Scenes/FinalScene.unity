@@ -1651,9 +1651,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4307900783116976679, guid: 3678523c1e3dca94badb19b8ea6b018e, type: 3}
+      propertyPath: pieceType
+      value: Knight
+      objectReference: {fileID: 0}
     - target: {fileID: 5841102163371272693, guid: 3678523c1e3dca94badb19b8ea6b018e, type: 3}
       propertyPath: m_Name
       value: OriginalPieces
+      objectReference: {fileID: 0}
+    - target: {fileID: 6626851447667443294, guid: 3678523c1e3dca94badb19b8ea6b018e, type: 3}
+      propertyPath: pieceType
+      value: Knight
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

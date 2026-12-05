@@ -8,7 +8,7 @@ public class Chessboard : MonoBehaviour
     public GameObject blackQueenPrefab;
     public Chesspiece[,] board = new Chesspiece[8,8];
     public List<GameObject> blackPieces;
-    bool playersTurn = true;
+    public bool playersTurn = true;
     public bool canCheat;
     private void Awake()
     {
@@ -91,10 +91,10 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             case "Queen":
-                if ((Mathf.Abs(column - destinationSpace.Item1) == Mathf.Abs(row - destinationSpace.Item2)
+                if (((Mathf.Abs(column - destinationSpace.Item1) == Mathf.Abs(row - destinationSpace.Item2)
                     && Mathf.Abs(column - destinationSpace.Item1) != 0) // Bishop logic
                     || (Mathf.Abs(column - destinationSpace.Item1) > 0 && Mathf.Abs(row - destinationSpace.Item2) == 0)
-                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) > 0) // Rook logic
+                    || (Mathf.Abs(column - destinationSpace.Item1) == 0 && Mathf.Abs(row - destinationSpace.Item2) > 0)) // Rook logic
                     && CheckBlocked(piece.space, destinationSpace))
                 {
                     return CheckOccupation(destinationSpace, piece.pieceColor, true);

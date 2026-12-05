@@ -26,14 +26,14 @@ public class Overseer : MonoBehaviour
     private void Awake()
     {
         ResetTimer();
-        timeScaler = 1f;
+        //timeScaler = 1f;
     }
 
     void Update()
     {
         
         //canCheat = Chessboard.chessboard.canCheat;
-        Time.timeScale = timeScaler;
+        //Time.timeScale = timeScaler;
         OverseerTime();
         HasBeenInterrupted();
         UpdateJudgeAnimation();

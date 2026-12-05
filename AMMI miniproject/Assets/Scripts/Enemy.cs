@@ -1,15 +1,20 @@
 using UnityEngine;
+using System.Collections;
 
 public class Enemy : MonoBehaviour
 {
     BoardSpace[] spaces;
+    Animator anim;
     private void Start()
     {
         spaces = FindObjectsByType<BoardSpace>(FindObjectsSortMode.None);
+        anim = GetComponent<Animator>();
     }
-
-    public void MoveRandomPiece()
+    public IEnumerator MovePieceAfterDelay()
     {
+        Chessboard.chessboard.playersTurn = false;
+        anim.SetBool("IsWitchTurn", true);
+        yield return new WaitForSeconds(2f);
         bool hasMoved = false;
         while (!hasMoved)
         {
@@ -27,7 +32,10 @@ public class Enemy : MonoBehaviour
                 randomPiece.currentPosition = transform.position;
                 randomPiece.firstMove = false;
                 hasMoved = true;
+                anim.SetBool("IsWitchTurn", false);
+                Chessboard.chessboard.playersTurn = true;
             }
         }
     }
+
 }
