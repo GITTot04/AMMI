@@ -23,7 +23,6 @@ public class PiecePlacer : MonoBehaviour
             {
                 BoardSpace hitSpace = hit.transform.GetComponent<BoardSpace>();
                 heldPiece.MovePiece(hitSpace);
-                // Lose your turn here or if the move is allowed
             }
             else
             {
