@@ -3,15 +3,29 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit;
 public class MagicBox : MonoBehaviour
 {
-    public bool boxIsOpen; // Make this active with voice threshold
+    public bool boxIsOpen;
     public XRInteractionManager xrManager;
     public GameObject[] whitePiecePrefabs;
-    public void PutPieceInHand(SelectEnterEventArgs args)
+    public void PutPieceInHand(SelectExitEventArgs args)
     {
+        Debug.Log("Check if box is open");
         if (boxIsOpen)
         {
+            Debug.Log("Box was open");
             GameObject randomPiece = Instantiate(whitePiecePrefabs[Random.Range(0, whitePiecePrefabs.Length - 1)]);
-            xrManager.SelectEnter(args.interactorObject, randomPiece.GetComponent<XRGrabInteractable>());
+            args.manager.SelectEnter(args.interactorObject, randomPiece.GetComponent<XRGrabInteractable>());
+            args.interactorObject.transform.GetComponent<PiecePlacer>().heldPiece = randomPiece.GetComponent<Chesspiece>();
         }
+    }
+
+    public void OpenBox()
+    {
+        boxIsOpen = true;
+        // animation to open
+    }
+    public void CloseBox()
+    {
+        boxIsOpen = false;
+        // animation to close
     }
 }

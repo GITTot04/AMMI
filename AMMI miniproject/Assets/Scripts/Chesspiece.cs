@@ -12,11 +12,13 @@ public class Chesspiece : MonoBehaviour
     public LayerMask boardMask;
     public float offsetY;
     Enemy enemy;
+    MagicBox magicBox;
     public bool originalPiece;
 
     private void Start()
     {
         enemy = GameObject.Find("Enemy").GetComponent<Enemy>();
+        magicBox = GameObject.FindGameObjectWithTag("Empty").GetComponent<MagicBox>();
         if (originalPiece)
         {
             currentPosition = transform.position;
@@ -62,6 +64,7 @@ public class Chesspiece : MonoBehaviour
                 transform.position = boardSpace.transform.position + new Vector3(0, offsetY, 0);
                 currentPosition = transform.position;
                 firstMove = false;
+                magicBox.CloseBox();
                 enemy.MoveRandomPiece();
             }
             else // If the spot is taken

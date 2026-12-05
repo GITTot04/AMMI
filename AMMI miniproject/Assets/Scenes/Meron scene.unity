@@ -1336,7 +1336,15 @@ MonoBehaviour:
   drawTripods: 0
   boneSize: 1
   tripodSize: 1
+<<<<<<< Updated upstream
   boneColor: {r: 1, g: 0, b: 0.9830489, a: 0.5}
+=======
+  boneColor:
+    r: 1
+    g: 0
+    b: 0.9830489
+    a: 0.5
+>>>>>>> Stashed changes
   m_Transforms:
   - {fileID: 370388494}
   - {fileID: 1981344806}
@@ -1397,6 +1405,24 @@ MonoBehaviour:
   - {fileID: 1985014262}
   - {fileID: 2052420538}
   - {fileID: 1891488675}
+<<<<<<< Updated upstream
+=======
+  m_Tips:
+  - {fileID: 1981344806}
+  - {fileID: 1158012676}
+  - {fileID: 464411212}
+  - {fileID: 189354207}
+  - {fileID: 1366136891}
+  - {fileID: 176037086}
+  - {fileID: 567921784}
+  - {fileID: 2142237005}
+  - {fileID: 678590581}
+  - {fileID: 2125738193}
+  - {fileID: 263898553}
+  - {fileID: 354335735}
+  - {fileID: 1985014262}
+  - {fileID: 1891488675}
+>>>>>>> Stashed changes
 --- !u!114 &370388497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1410,9 +1436,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Animation.Rigging::UnityEngine.Animations.Rigging.RigBuilder
   m_RigLayers:
+<<<<<<< Updated upstream
   - m_Rig: {fileID: 0}
     m_Active: 1
   m_Effectors: []
+=======
+  - {m_Rig: {fileID: 0}, m_Active: 1, <isInitialized>k__BackingField: 0}
+  m_Effectors: []
+  m_IsInPreview: 0
+>>>>>>> Stashed changes
 --- !u!1 &419701844
 GameObject:
   m_ObjectHideFlags: 0
@@ -2101,16 +2133,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4912795868795864680, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
   m_PrefabInstance: {fileID: 1901657141}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!4 &711185140 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 476326, guid: 01a0021e5b54ed843aba80381858c1c0, type: 3}
   m_PrefabInstance: {fileID: 2065667365}
   m_PrefabAsset: {fileID: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!4 &722468415 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2709347807947115498, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
   m_PrefabInstance: {fileID: 1901657141}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1 &723548738
 GameObject:
   m_ObjectHideFlags: 0
@@ -2211,6 +2247,8 @@ MonoBehaviour:
   loudnessGain: 100
   willInterupt: 0
   willOpenDrawer: 0
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &756974437
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5091,6 +5129,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1840228760869143923, guid: d4af75d4054b0dc44a04949201269a57, type: 3}
   m_PrefabInstance: {fileID: 1901657141}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1001 &2065667365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5164,6 +5203,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 01a0021e5b54ed843aba80381858c1c0, type: 3}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &2098313373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5459,6 +5500,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2033784553522174611, guid: 173f913919afdd2b5f421e4c178f7533, type: 3}
   m_PrefabInstance: {fileID: 2145128244}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
+=======
+--- !u!1001 &1840677962279160347
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8312645070557318176, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_Name
+      value: Judge
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.869
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.6367
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.72231
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8937253286125934538, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2188ad5a709345d41b424133cc087e55, type: 3}
+>>>>>>> Stashed changes
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5467,4 +5568,8 @@ SceneRoots:
   - {fileID: 653542767}
   - {fileID: 756974437}
   - {fileID: 1075135064}
+<<<<<<< Updated upstream
   - {fileID: 723548739}
+=======
+  - {fileID: 1840677962279160347}
+>>>>>>> Stashed changes

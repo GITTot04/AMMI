@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class CheckHeadHeight : MonoBehaviour
 {
-    public bool IsHeadUnderDesk;
+    public bool isHeadUnderDesk;
 
     private void OnTriggerEnter(Collider other)
     {
-        IsHeadUnderDesk = true;
+        isHeadUnderDesk = true;
     }
 
     private void OnTriggerExit(Collider other)
     {
-        IsHeadUnderDesk = false;
+        isHeadUnderDesk = false;
     }
 }

@@ -8,25 +8,38 @@ public class PiecePlacer : MonoBehaviour
 
     public void GrabPiece(SelectEnterEventArgs args)
     {
-        heldPiece = args.interactableObject.transform.GetComponent<Chesspiece>();
-        Debug.Log($"Holding {heldPiece.name}");
+        if (args.interactableObject.transform.GetComponent<Chesspiece>() != null)
+        {
+            heldPiece = args.interactableObject.transform.GetComponent<Chesspiece>();
+            Debug.Log($"Holding {heldPiece.name}");
+        }
     }
 
     public void PlacePiece()
     {
-        RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, Mathf.Infinity, boardMask))
+        if (heldPiece != null)
         {
-            BoardSpace hitSpace = hit.transform.GetComponent<BoardSpace>();
-            Debug.Log($"Trying to place on {hit.transform.gameObject.name}");
-            heldPiece.MovePiece(hitSpace);
-            // Lose your turn here or if the move is allowed
-        }
-        else
-        {
-            Debug.Log($"Returning to {heldPiece.currentPosition}");
-            heldPiece.transform.position = heldPiece.currentPosition;
-            heldPiece.transform.rotation = heldPiece.standardRotation;
+            RaycastHit hit;
+            if (Physics.Raycast(transform.position, transform.forward, out hit, Mathf.Infinity, boardMask))
+            {
+                BoardSpace hitSpace = hit.transform.GetComponent<BoardSpace>();
+                Debug.Log($"Trying to place on {hit.transform.gameObject.name}");
+                heldPiece.MovePiece(hitSpace);
+                // Lose your turn here or if the move is allowed
+            }
+            else
+            {
+                if (heldPiece.currentPosition != Vector3.zero)
+                {
+                    Debug.Log($"Returning to {heldPiece.currentPosition}");
+                    heldPiece.transform.position = heldPiece.currentPosition;
+                    heldPiece.transform.rotation = heldPiece.standardRotation;
+                }
+                else
+                {
+                    Destroy(heldPiece.gameObject);
+                }
+            }
         }
     }
 }

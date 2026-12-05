@@ -17,6 +17,8 @@ public class MicReader : MonoBehaviour
     public bool willOpenDrawer = false;
     private float drawerThreshhold = 2.5f;
     private float interruptionThreshold = 7f;
+    public CheckHeadHeight headHeightChecker;
+    public MagicBox magicBox;
 
     void Start()
     {
@@ -56,7 +58,10 @@ public class MicReader : MonoBehaviour
         loudness = Mathf.Sqrt(sumSq / sampleWindow) * loudnessGain;
 
         CheckInterruption(loudness);
-        CheckDrawer(loudness);
+        if (CheckDrawer(loudness) && headHeightChecker.isHeadUnderDesk)
+        {
+            magicBox.OpenBox();
+        }
 
     }
 
