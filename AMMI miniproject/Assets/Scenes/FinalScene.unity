@@ -2685,6 +2685,10 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 3801
       objectReference: {fileID: 0}
+    - target: {fileID: 2940145707133530116, guid: 8b4155b7a2a02884497427c791161994, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5001519093737633619, guid: 8b4155b7a2a02884497427c791161994, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -2712,7 +2716,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1240679314532795319, guid: 8b4155b7a2a02884497427c791161994, type: 3}
       insertIndex: 0
       addedObject: {fileID: 911204034}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6780995751501874384, guid: 8b4155b7a2a02884497427c791161994, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 975880468}
   m_SourcePrefab: {fileID: 100100000, guid: 8b4155b7a2a02884497427c791161994, type: 3}
 --- !u!4 &772558406 stripped
 Transform:
@@ -3294,6 +3301,7 @@ MonoBehaviour:
   - {fileID: 5452763702182813894, guid: 65be169f2880bfc4ca0555383d1011bf, type: 3}
   - {fileID: 5373593756754805225, guid: 960afc953fa1b5845a4b8a59e5af49d9, type: 3}
   - {fileID: 4432426040751266926, guid: 5b0218b053258034a84c7939cf53b5a2, type: 3}
+  anim: {fileID: 975880468}
 --- !u!1001 &915483159
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3608,6 +3616,29 @@ Transform:
   - {fileID: 1602427311}
   m_Father: {fileID: 1005157917}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &975880462 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6780995751501874384, guid: 8b4155b7a2a02884497427c791161994, type: 3}
+  m_PrefabInstance: {fileID: 772558405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!111 &975880468
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 975880462}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 01ec028846abff14eb7a19ed32b2f237, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: c0363ec8c5e80564d9ce177e9260fe94, type: 2}
+  - {fileID: 7400000, guid: e2dbb6d960fa8ba4ca703e5c8f7ac22c, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
 --- !u!1001 &976512290
 PrefabInstance:
   m_ObjectHideFlags: 0

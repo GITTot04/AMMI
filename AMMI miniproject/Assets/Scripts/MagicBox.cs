@@ -6,6 +6,7 @@ public class MagicBox : MonoBehaviour
     public bool boxIsOpen;
     public XRInteractionManager xrManager;
     public GameObject[] whitePiecePrefabs;
+    public Animation anim;
     public void PutPieceInHand(SelectExitEventArgs args)
     {
         Debug.Log("Check if box is open");
@@ -21,11 +22,11 @@ public class MagicBox : MonoBehaviour
     public void OpenBox()
     {
         boxIsOpen = true;
-        // animation to open
+        anim.Play("CubeAnimationDown");
     }
     public void CloseBox()
     {
         boxIsOpen = false;
-        // animation to close
+        anim.Play("CubeAnimationUp");
     }
 }
