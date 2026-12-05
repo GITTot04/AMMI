@@ -9,10 +9,8 @@ public class MagicBox : MonoBehaviour
     public Animation anim;
     public void PutPieceInHand(SelectExitEventArgs args)
     {
-        Debug.Log("Check if box is open");
         if (boxIsOpen)
         {
-            Debug.Log("Box was open");
             GameObject randomPiece = Instantiate(whitePiecePrefabs[Random.Range(0, whitePiecePrefabs.Length - 1)]);
             args.manager.SelectEnter(args.interactorObject, randomPiece.GetComponent<XRGrabInteractable>());
             args.interactorObject.transform.GetComponent<PiecePlacer>().heldPiece = randomPiece.GetComponent<Chesspiece>();

@@ -5,35 +5,30 @@ using UnityEngine;
 public class Overseer : MonoBehaviour
 {
     public MicReader micReader;
-    public  Animator judgeAnimator;
+    public Animator judgeAnimator;
 
     [Header("Floats")]
     [Range(0f, 25f)]
     public float Timer;
     public float timeLimit = 20f;
     public float timeVariance = 5f;
-    public float warningTime= 3f;
+    public float warningTime = 3f;
     [SerializeField] private float timeCheck;
     [Range(0.5f, 3f)]
     [SerializeField] private float timeScaler;
 
 
     [Header("Bool")]
-    [SerializeField] private bool canCheat = false;
     [SerializeField] private bool canCheck = true;
     public bool isInterrupted = false;
 
-    private void Awake()
+    private void Start()
     {
-        ResetTimer();
-        //timeScaler = 1f;
+        ResetTimer(false);
     }
 
     void Update()
     {
-        
-        //canCheat = Chessboard.chessboard.canCheat;
-        //Time.timeScale = timeScaler;
         OverseerTime();
         HasBeenInterrupted();
         UpdateJudgeAnimation();
@@ -43,14 +38,14 @@ public class Overseer : MonoBehaviour
     {
         if (judgeAnimator == null) return;
 
-        if (canCheat)
+        if (Chessboard.chessboard.canCheat)
         {
-            if (Timer <=warningTime)
-               judgeAnimator.SetInteger("LookState", 1);
-            else 
-               judgeAnimator.SetInteger("LookState",0);
+            if (Timer <= warningTime)
+                judgeAnimator.SetInteger("LookState", 1);
+            else
+                judgeAnimator.SetInteger("LookState", 0);
         }
-        else 
+        else
         {
             judgeAnimator.SetInteger("LookState", 2);
         }
@@ -61,28 +56,27 @@ public class Overseer : MonoBehaviour
         if (canCheck == true)
         {
             timeCheck = Timer;
-            Debug.Log(timeCheck);
             if (timeCheck > Timer)
             {
                 canCheck = false;
             }
-            else 
+            else
             {
                 canCheck = true;
             }
         }
     }
 
-    void ResetTimer()
+    void ResetTimer(bool changeCheatValue)
     {
         Timer = timeLimit + Random.Range(-timeVariance, timeVariance);
-        canCheat = !canCheat;
-        //Chessboard.chessboard.canCheat = !Chessboard.chessboard.canCheat;
-        
-        
+        if (changeCheatValue)
+        {
+            Chessboard.chessboard.canCheat = !Chessboard.chessboard.canCheat;
+        }
     }
 
-    void OverseerTime()     
+    void OverseerTime()
     {
         if (Timer > 0)
         {
@@ -90,21 +84,21 @@ public class Overseer : MonoBehaviour
         }
         else
         {
-            ResetTimer();
+            ResetTimer(true);
             TimeCheck();
         }
     }
 
     void HasBeenInterrupted()
     {
-        if (canCheat == true)
+        if (Chessboard.chessboard.canCheat == true)
         {
             if (micReader.willInterupt == true)
             {
+                judgeAnimator.SetInteger("LookState", 2);
                 isInterrupted = true;
-                canCheat = false;
-                ResetTimer();
-                Debug.Log("You have been interrupted");
+                Chessboard.chessboard.canCheat = false;
+                ResetTimer(false);
             }
             else
             {

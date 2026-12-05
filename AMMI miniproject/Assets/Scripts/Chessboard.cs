@@ -114,7 +114,6 @@ public class Chessboard : MonoBehaviour
                     return false;
                 }
             default:
-                Debug.Log("Forgot to give the piece a name");
                 return false;
         }
     }
@@ -205,7 +204,6 @@ public class Chessboard : MonoBehaviour
         {
             if (board[destination.Item1 + columnMovement, destination.Item2 + rowMovement] != null)
             {
-                Debug.Log("Blocked");
                 return false;
             }
             switch (columnMovement)

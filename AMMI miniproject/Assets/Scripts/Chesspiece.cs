@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class Chesspiece : MonoBehaviour
 {
@@ -14,11 +15,13 @@ public class Chesspiece : MonoBehaviour
     Enemy enemy;
     MagicBox magicBox;
     public bool originalPiece;
+    GameObject judgeEye;
 
     private void Start()
     {
         enemy = GameObject.Find("Enemy").GetComponent<Enemy>();
         magicBox = GameObject.FindGameObjectWithTag("Empty").GetComponent<MagicBox>();
+        judgeEye = GameObject.Find("Sclera");
         if (originalPiece)
         {
             currentPosition = transform.position;
@@ -36,7 +39,6 @@ public class Chesspiece : MonoBehaviour
             {
                 if (Chessboard.chessboard.CheckLegality(this, boardSpace.space))
                 {
-                    Debug.Log("MOVED");
                     Chessboard.chessboard.board[space.Item1, space.Item2] = null;
                     space = boardSpace.space;
                     Chessboard.chessboard.board[space.Item1, space.Item2] = this;
@@ -46,17 +48,15 @@ public class Chesspiece : MonoBehaviour
                     firstMove = false;
                     StartCoroutine(enemy.MovePieceAfterDelay());
                 }
-                else
+                else // Illegal move so piece returns
                 {
-                    Debug.Log("Illegal Move!!");
                     transform.rotation = standardRotation;
                     transform.position = currentPosition;
-                    // Check if you are allowed to cheat
                 }
             }
             else
             {
-                if (Chessboard.chessboard.board[boardSpace.space.Item1, boardSpace.space.Item2] == null)
+                if (Chessboard.chessboard.board[boardSpace.space.Item1, boardSpace.space.Item2] == null && Chessboard.chessboard.canCheat)
                 {
                     Chessboard.chessboard.board[space.Item1, space.Item2] = null;
                     space = boardSpace.space;
@@ -69,6 +69,18 @@ public class Chesspiece : MonoBehaviour
                     originalPiece = true;
                     magicBox.CloseBox();
                     StartCoroutine(enemy.MovePieceAfterDelay());
+                }
+                else if (Chessboard.chessboard.board[boardSpace.space.Item1, boardSpace.space.Item2] == null && !Chessboard.chessboard.canCheat) // Getting caught cheating
+                {
+                    Chessboard.chessboard.board[space.Item1, space.Item2] = null;
+                    space = boardSpace.space;
+                    Chessboard.chessboard.board[space.Item1, space.Item2] = this;
+                    standardRotation.eulerAngles = new Vector3(0, 0, 0);
+                    transform.rotation = standardRotation;
+                    transform.position = boardSpace.transform.position + new Vector3(0, offsetY, 0);
+                    currentPosition = transform.position;
+                    magicBox.CloseBox();
+                    StartCoroutine(GotCaught());
                 }
                 else // If the spot is taken
                 {
@@ -96,10 +108,15 @@ public class Chesspiece : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(transform.position + new Vector3(0, 1, 0), -transform.up, out hit, Mathf.Infinity, boardMask))
         {
-            Debug.Log($"hit {hit.transform.name}");
             space = hit.transform.GetComponent<BoardSpace>().space;
-            Debug.Log($"Setting {name} to space {space}");
             Chessboard.chessboard.board[space.Item1, space.Item2] = this;
         }
+    }
+
+    IEnumerator GotCaught() // Got caught so game restarts
+    {
+        judgeEye.GetComponent <MeshRenderer>().material.color = Color.red;
+        yield return new WaitForSeconds(3f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

@@ -20,10 +20,8 @@ public class Enemy : MonoBehaviour
         {
             Chesspiece randomPiece = Chessboard.chessboard.blackPieces[Random.Range(0, Chessboard.chessboard.blackPieces.Count - 1)].GetComponent<Chesspiece>();
             BoardSpace randomSpace = spaces[Random.Range(0, 63)];
-            Debug.Log($"Tried moving {randomPiece}");
             if (Chessboard.chessboard.CheckLegality(randomPiece, randomSpace.space))
             {
-                Debug.Log($"Moved {randomPiece}");
                 Chessboard.chessboard.board[randomPiece.space.Item1, randomPiece.space.Item2] = null;
                 randomPiece.space = randomSpace.space;
                 Chessboard.chessboard.board[randomPiece.space.Item1, randomPiece.space.Item2] = randomPiece;
