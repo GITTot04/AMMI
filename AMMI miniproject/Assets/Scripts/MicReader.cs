@@ -58,7 +58,7 @@ public class MicReader : MonoBehaviour
         loudness = Mathf.Sqrt(sumSq / sampleWindow) * loudnessGain;
 
         CheckInterruption(loudness);
-        if (CheckDrawer(loudness) && headHeightChecker.isHeadUnderDesk)
+        if (CheckDrawer(loudness) && headHeightChecker.isHeadUnderDesk && !magicBox.boxIsOpen)
         {
             magicBox.OpenBox();
         }

@@ -66,6 +66,7 @@ public class Chesspiece : MonoBehaviour
                     transform.position = boardSpace.transform.position + new Vector3(0, offsetY, 0);
                     currentPosition = transform.position;
                     firstMove = false;
+                    originalPiece = true;
                     magicBox.CloseBox();
                     StartCoroutine(enemy.MovePieceAfterDelay());
                 }
